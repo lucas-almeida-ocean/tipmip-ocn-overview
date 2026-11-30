@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# NetCDF / Large climate model data
+*.nc
+*.nc4
+*.hdf5
+*.h5
+data/*
+!data/.gitkeep
+
+# macOS / OS files
+.DS_Store
+Thumbs.db
