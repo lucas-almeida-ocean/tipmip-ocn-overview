@@ -43,11 +43,7 @@ giss_ds = None
 
 # --- 6. IPSL-CM6-ESMCO2 (Already processed and saved) ---
 ipsl_nc_path = 'sos_global_all_experiments_rolling10y.nc'
-try:
-    ipsl_ds = xr.open_dataset(ipsl_nc_path)
-except FileNotFoundError:
-    ipsl_ds = None
-    print(f"Warning: IPSL dataset '{ipsl_nc_path}' not found. Subplot will show placeholder.")
+ipsl_ds = xr.open_dataset(ipsl_nc_path)
 
 # --- 7. MIROC-ES2L ---
 # miroc_ds = xr.open_dataset('/path/to/MIROC_sos_rolling10y.nc')
@@ -95,18 +91,18 @@ plt.rcParams.update({
     "ps.fonttype": 42
 })
 
-# Tamanho grande da figura
-fig, axes = plt.subplots(3, 3, figsize=(22, 16.5), dpi=150, sharex=True, sharey=True)
+# Large figure size
+fig, axes = plt.subplots(3, 3, figsize=(23, 17.5), dpi=150, sharex=True, sharey=True)
 axes = axes.flatten()
 
-# Ajuste de layout (bottom adequado para o Year e a legenda abaixo)
+# Layout adjustment (bottom margin sized for Year label and legend below)
 fig.subplots_adjust(
-    left=0.06,
-    right=0.97,
+    left=0.075,
+    right=0.975,
     top=0.93,
-    bottom=0.17,
-    wspace=0.15,
-    hspace=0.28
+    bottom=0.20,
+    wspace=0.16,
+    hspace=0.30
 )
 
 model_names = list(MODELS_DATA.keys())
@@ -121,27 +117,27 @@ for i, model_name in enumerate(model_names):
     if ds is not None:
         # --- Plot ESM Branch ---
         if "sos_esm_up" in ds:
-            h1, = ax.plot(ds.year, ds["sos_esm_up"], color=red_shades[0], linewidth=1.5, label="esm-up2p0")
+            h1, = ax.plot(ds.year, ds["sos_esm_up"], color=red_shades[0], linewidth=1.8, label="esm-up2p0")
         if "sos_esm_stab" in ds:
-            h2, = ax.plot(ds.year, ds["sos_esm_stab"], color=red_shades[1], linewidth=1.5, label="esm-up2p0-gwl2p0")
+            h2, = ax.plot(ds.year, ds["sos_esm_stab"], color=red_shades[1], linewidth=1.8, label="esm-up2p0-gwl2p0")
         if "sos_esm_down" in ds:
-            h3, = ax.plot(ds.year, ds["sos_esm_down"], color=red_shades[2], linewidth=1.5, label="esm-up2p0-gwl2p0-50y-dn2p0")
+            h3, = ax.plot(ds.year, ds["sos_esm_down"], color=red_shades[2], linewidth=1.8, label="esm-up2p0-gwl2p0-50y-dn2p0")
 
         # --- Plot TIPMIP-Ocean Branch ---
         if "sos_tip_aa" in ds:
-            h4, = ax.plot(ds.year, ds["sos_tip_aa"], color=blue_shades[0], linewidth=1.5, label="tipmip-ocn-p1t1-Aa")
+            h4, = ax.plot(ds.year, ds["sos_tip_aa"], color=blue_shades[0], linewidth=1.8, label="tipmip-ocn-p1t1-Aa")
         if "sos_tip_ab" in ds:
-            h5, = ax.plot(ds.year, ds["sos_tip_ab"], color=blue_shades[1], linewidth=1.5, label="tipmip-ocn-p1t1-Ab")
+            h5, = ax.plot(ds.year, ds["sos_tip_ab"], color=blue_shades[1], linewidth=1.8, label="tipmip-ocn-p1t1-Ab")
         if "sos_tip_ac" in ds:
-            h6, = ax.plot(ds.year, ds["sos_tip_ac"], color=blue_shades[2], linewidth=1.5, label="tipmip-ocn-p1t1-Ac")
+            h6, = ax.plot(ds.year, ds["sos_tip_ac"], color=blue_shades[2], linewidth=1.8, label="tipmip-ocn-p1t1-Ac")
         if "sos_tip_ad" in ds and ds["sos_tip_ad"].size > 0:
-            h7, = ax.plot(ds.year, ds["sos_tip_ad"], color=blue_shades[3], linewidth=1.5, label="tipmip-ocn-p1t1-Ad")
+            h7, = ax.plot(ds.year, ds["sos_tip_ad"], color=blue_shades[3], linewidth=1.8, label="tipmip-ocn-p1t1-Ad")
 
         # --- Plot piControl Reference ---
         if "sos_picontrol" in ds:
-            h8, = ax.plot(ds.year, ds["sos_picontrol"], color="black", linewidth=1.2, linestyle="--", label="piControl", zorder=1)
+            h8, = ax.plot(ds.year, ds["sos_picontrol"], color="black", linewidth=1.5, linestyle="--", label="piControl", zorder=1)
         
-        # Captura os handles e labels do primeiro modelo válido para usar na legenda global
+        # Capture handles and labels from the first valid dataset for the shared legend
         if handles_sample is None:
             handles_sample, labels_sample = ax.get_legend_handles_labels()
     else:
@@ -150,29 +146,29 @@ for i, model_name in enumerate(model_names):
             0.5, 0.5, "Data not loaded\nor pending",
             transform=ax.transAxes,
             ha="center", va="center",
-            fontsize=10, color="#666666", style="italic",
-            bbox=dict(boxstyle="round,pad=0.4", fc="#EAEAEA", ec="#CCCCCC", alpha=0.8)
+            fontsize=14, color="#666666", style="italic",
+            bbox=dict(boxstyle="round,pad=0.45", fc="#EAEAEA", ec="#CCCCCC", alpha=0.8)
         )
 
     # Set subplot title with model name
-    ax.set_title(model_name, fontsize=11, fontweight="bold", pad=6, color="#222222")
+    ax.set_title(model_name, fontsize=18, fontweight="bold", pad=10, color="#222222")
 
     # Axis configuration
     ax.set_xlim(X_MIN, X_MAX)
     ax.set_xticks(range(X_MIN, X_MAX + 1, X_TICK_INTERVAL))
 
-    ax.tick_params(axis="both", which="major", labelsize=9, width=1.0, length=4)
-    ax.tick_params(axis="both", which="minor", width=0.6, length=2)
+    ax.tick_params(axis="both", which="major", labelsize=15, width=1.2, length=5)
+    ax.tick_params(axis="both", which="minor", width=0.8, length=2.5)
     ax.minorticks_on()
 
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.spines["left"].set_linewidth(1.0)
-    ax.spines["bottom"].set_linewidth(1.0)
+    ax.spines["left"].set_linewidth(1.1)
+    ax.spines["bottom"].set_linewidth(1.1)
     ax.spines["left"].set_color("#333333")
     ax.spines["bottom"].set_color("#333333")
 
-    ax.grid(axis="y", which="major", linewidth=0.5, alpha=0.25)
+    ax.grid(axis="y", which="major", linewidth=0.6, alpha=0.25)
     ax.set_axisbelow(True)
 
 
@@ -180,25 +176,25 @@ for i, model_name in enumerate(model_names):
 # 5. COMMON LABELS & LEGEND PLACEMENT
 # ============================================================
 
-# Adiciona o 'Year' diretamente no eixo X do subplot central inferior (índice 7)
-axes[7].set_xlabel("Year", fontsize=12, fontweight="bold", labelpad=10, color="#111111")
+# Add 'Year' label directly under the bottom-center subplot (index 7)
+axes[7].set_xlabel("Year", fontsize=19, fontweight="bold", labelpad=10, color="#111111")
 
-# Rótulo do eixo Y comum na lateral esquerda da figura
-fig.text(0.02, 0.5, VARIABLE_LABEL, ha="center", va="center", rotation="vertical", fontsize=12, fontweight="bold", color="#111111")
+# Common y-axis label on the left side of the figure
+fig.text(0.022, 0.5, VARIABLE_LABEL, ha="center", va="center", rotation="vertical", fontsize=19, fontweight="bold", color="#111111")
 
-# Legenda global única logo abaixo do "Year"
+# Shared legend placed cleanly below the Year label without overlapping plots
 if handles_sample is not None:
     fig.legend(
         handles_sample,
         labels_sample,
         loc="upper center",
-        bbox_to_anchor=(0.50, 0.07),  # Posicionada logo abaixo do eixo X inferior
-        fontsize=10,
+        bbox_to_anchor=(0.50, 0.085),
+        fontsize=15,
         frameon=True,
         facecolor="white",
         edgecolor="#CCCCCC",
-        framealpha=0.9,
-        ncol=4                         # 4 colunas em linha horizontal
+        framealpha=0.95,
+        ncol=4
     )
 
 
